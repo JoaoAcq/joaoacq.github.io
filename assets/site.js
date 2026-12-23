@@ -169,13 +169,15 @@ drawBoard();
 /* ---------- projetos publicados, direto do GitHub ---------- */
 const HIDE = ["joaoacq", "joaoacq.github.io", "convite-padrinhos"]; // nunca aparecem no site
 const TEXT = {
+  "raio-x-nfe": { title: "Raio-X da NF-e", text: "Você solta o XML e ele mostra o que não bate na nota: chave, CNPJ, impostos e totais. Já lê IBS, CBS e CNPJ com letras.", tech: "JavaScript, com testes automáticos", demo: "https://joaoacq.github.io/raio-x-nfe/" },
   Agente_Culinario_IA: { title: "Chef IA & Cia", text: "Assistente de cozinha com três agentes que trocam contexto entre si. Fiz para um concurso da Alura.", tech: "Python e API do Gemini" }
 };
 function item(r) {
   const k = TEXT[r.name] || {}, li = document.createElement("li"), h = document.createElement("h3"), a = document.createElement("a");
-  a.href = r.html_url; a.textContent = k.title || r.name.replace(/[_-]+/g, " "); h.append(a);
+  a.href = k.demo || r.html_url; a.textContent = k.title || r.name.replace(/[_-]+/g, " "); h.append(a);
   const p = document.createElement("p"); p.textContent = k.text || r.description || "";
   const t = document.createElement("p"); t.className = "tech"; t.textContent = k.tech || r.language || "";
+  if (k.demo) { const c = document.createElement("a"); c.href = r.html_url; c.textContent = "Ver o código"; t.append(". ", c); }
   const b = document.createElement("b"); b.textContent = "No ar";
   li.append(h, p, t, b);
   return li;
