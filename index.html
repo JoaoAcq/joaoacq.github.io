@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>João Vitor Acquesta, desenvolvedor Delphi e PL/SQL</title>
+<meta name="description" content="Desenvolvo ERP em Delphi, Oracle e Firebird, e estudo C# e .NET. Neste site dá para arrastar tudo.">
+<meta name="theme-color" content="#00706f">
+<meta property="og:title" content="João Vitor Acquesta, desenvolvedor Delphi e PL/SQL">
+<meta property="og:description" content="Desenvolvo ERP em Delphi, Oracle e Firebird. Neste site dá para arrastar tudo.">
+<meta property="og:url" content="https://joaoacq.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2300706f' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffd23f' d='M4 4h8v8H4z'/%3E%3Cpath fill='%23fff' d='M2 2h3v3H2zM11 2h3v3h-3zM2 11h3v3H2zM11 11h3v3h-3z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/editor.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#projetos">Ir para os projetos</a>
+<header class="bar">
+  <nav aria-label="Seções"><a class="opt" href="#consulta">Tuning</a><a href="#projetos">Projetos</a><a class="opt" href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+  <button id="toggle" type="button" aria-pressed="false">Mexer neste site</button>
+</header>
+
+<main>
+<section class="band hero" data-c="pnlInicio" data-kind="band">
+  <h1 id="name" data-c="lblNome" data-kind="text">João Vitor Acquesta</h1>
+  <div class="intro">
+    <img id="me" data-c="imgEu" data-kind="img" src="https://github.com/JoaoAcq.png?size=320" width="150" height="150" alt="Desenho do João, de barba e sorrindo">
+    <div>
+      <p class="say" data-c="lblFrase" data-kind="text">Faço sistema que vende, cobra e emite nota fiscal.</p>
+      <p class="sub" data-c="lblResumo" data-kind="text">Sou analista de sistemas na TRS Sistemas desde 2022 e trabalho com Delphi, Oracle e Firebird. Agora estou aprendendo C# e .NET.</p>
+      <p class="actions">
+        <a class="btn" data-c="btnCurriculo" data-kind="btn" href="assets/JoaoVitorAcquesta_CV.pdf">Baixar currículo</a>
+        <a class="btn alt" data-c="btnGitHub" data-kind="btn" href="https://github.com/JoaoAcq">GitHub</a>
+        <a class="btn alt" data-c="btnLinkedIn" data-kind="btn" href="https://www.linkedin.com/in/jv-acquesta/">LinkedIn</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="consulta" data-c="pnlConsulta" data-kind="band" style="--bg:#d5f3ea;--fg:#0b2a33">
+  <div class="cols">
+    <div>
+      <h2 data-c="lblConsulta" data-kind="text">Cadê a nota?</h2>
+      <p data-c="lblExplica" data-kind="text">Parte do meu trabalho é fazer consulta lenta ficar rápida. Este quadro simula uma tabela com 12 mil notas guardadas em 1.200 blocos. Busque uma, crie o índice e busque de novo.</p>
+      <pre><code id="sql">select * from notas
+ where numero = 7342</code></pre>
+      <p class="actions"><button class="btn" id="run" type="button">Buscar a nota</button><button class="btn alt" id="idx" type="button" aria-pressed="false">Criar índice</button></p>
+      <p class="result" id="result" role="status">Nenhuma busca ainda.</p>
+    </div>
+    <div class="board">
+      <ol class="tree" id="tree" hidden aria-label="Níveis do índice"><li>raiz</li><li>galho</li><li>folha</li></ol>
+      <canvas id="blocks" role="img" aria-label="Quadro com os 1.200 blocos da tabela de notas"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projetos" data-c="pnlProjetos" data-kind="band" style="--bg:#ffd23f;--fg:#0b2a33">
+  <h2 data-c="lblProjetos" data-kind="text">Projetos</h2>
+  <p class="wide" data-c="lblAviso" data-kind="text">Comecei esta lista agora. O que já está no ar vem direto do meu GitHub.</p>
+  <ul class="projects" id="items">
+    <li data-static><h3><a href="https://github.com/JoaoAcq/Agente_Culinario_IA">Chef IA &amp; Cia</a></h3><p>Assistente de cozinha com três agentes que trocam contexto entre si. Fiz para um concurso da Alura.</p><p class="tech">Python e API do Gemini</p><b>No ar</b></li>
+    <li><h3>API de estoque</h3><p>Entradas, saídas e saldo por empresa e filial. É onde estou aprendendo Clean Architecture na prática.</p><p class="tech">C#, .NET, EF Core e PostgreSQL</p><b>Fazendo agora</b></li>
+    <li><h3>Laboratório de PL/SQL</h3><p>Uma base fiscal inventada para mostrar tuning com o antes e o depois.</p><p class="tech">Oracle, PL/SQL e utPLSQL</p><b>Na fila</b></li>
+    <li><h3>API fiscal em Object Pascal</h3><p>Cadastro e consulta de notas fictícias, só com ferramenta livre.</p><p class="tech">Free Pascal, Lazarus, Horse e Firebird</p><b>Na fila</b></li>
+    <li><h3>Radar de Notas Técnicas</h3><p>Junta as Notas Técnicas da SEFAZ e monta o cronograma de cada uma.</p><p class="tech">Aplicação web</p><b>Na fila</b></li>
+  </ul>
+</section>
+
+<section class="band" id="trajetoria" data-c="pnlTrajetoria" data-kind="band" style="--bg:#fff;--fg:#0b2a33">
+  <h2 data-c="lblTrajetoria" data-kind="text">Como cheguei aqui</h2>
+  <div class="story">
+  <ol class="path">
+    <li><strong>2019</strong><div><h3>Testando</h3><p>Na ACQTime, eu escrevia casos de teste e conferia os dados no Oracle com SQL.</p></div></li>
+    <li><strong>2021</strong><div><h3>Resolvendo chamado</h3><p>Na Sorvetes Kascão, dava suporte e automatizava tarefas internas com Python.</p></div></li>
+    <li><strong>2022</strong><div><h3>Desenvolvendo ERP</h3><p>Na TRS Sistemas, onde estou até hoje, trabalho nos módulos Fiscal, Financeiro, Vendas e CRM. Cuido de telas em Delphi, regra de negócio em PL/SQL e PSQL, integrações, transmissão de NF-e e suporte N3. Também já liderei a equipe de suporte.</p></div></li>
+    <li><strong>2023</strong><div><h3>Formado</h3><p>Análise e Desenvolvimento de Sistemas na Eniac. Em 2025, fiz os cursos de Python e de Inteligência Artificial da FIAP.</p></div></li>
+  </ol>
+  <div class="tools">
+    <div><h3>Uso todo dia</h3><p>Delphi (VCL), DevExpress, ReportBuilder, DelphiMVCFramework, Oracle PL/SQL, Firebird e Git</p></div>
+    <div><h3>Estou estudando</h3><p>C#, .NET, Entity Framework Core e PostgreSQL</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="contato" data-c="pnlContato" data-kind="band" style="--bg:#ff8fab;--fg:#0b2a33">
+  <h2 class="big" data-c="lblContato" data-kind="text">Bora conversar?</h2>
+  <p class="mail"><a data-c="lblEmail" data-kind="text" href="mailto:vitorjoaoacq@gmail.com">vitorjoaoacq@gmail.com</a></p>
+  <p class="actions"><button class="btn" id="copy" type="button">Copiar e-mail</button><a class="btn alt" href="https://www.linkedin.com/in/jv-acquesta/">LinkedIn</a><a class="btn alt" href="https://github.com/JoaoAcq">GitHub</a></p>
+  <p class="wide en" lang="en">Hi! I'm João, a Delphi and Oracle PL/SQL developer in São Paulo, Brazil. I build and maintain a desktop ERP and I'm learning C# and .NET. My English is intermediate, mostly technical reading.</p>
+</section>
+</main>
+
+<footer>Feito com HTML, CSS e JavaScript, sem framework. <a href="https://github.com/JoaoAcq/joaoacq.github.io">Ver o código</a></footer>
+
+<aside class="insp" id="insp" aria-label="Propriedades" hidden>
+  <h2 id="insp-name">Propriedades</h2>
+  <p id="insp-help">Clique em qualquer coisa da página e arraste. Só você vê as mudanças.</p>
+  <form id="props" hidden>
+    <label class="p-text">Texto <input name="text" maxlength="90" autocomplete="off"></label>
+    <fieldset class="p-color"><legend>Cor</legend><div id="swatches"></div></fieldset>
+    <label class="p-move">Girar <input name="rot" type="range" min="-45" max="45" step="1"></label>
+    <label class="p-move">Tamanho <input name="scale" type="range" min="0.5" max="2" step="0.05"></label>
+    <button class="btn alt p-move" type="button" id="hide">Esconder</button>
+  </form>
+  <div class="insp-foot"><button class="btn alt" type="button" id="reset">Desfazer tudo</button></div>
+</aside>
+<div id="sel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</body>
+</html>
